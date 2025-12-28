@@ -1,11 +1,14 @@
-[gd_scene load_steps=4 format=3 uid="uid://b1x8k3m4n5o6p7"]
+[gd_scene load_steps=4 format=3 uid="uid://cy4i8scvon2dq"]
 
-[ext_resource type="Script" path="res://scripts/Main.gd" id="1_main"]
-[ext_resource type="PackedScene" uid="uid://b2x9k4m5n6o7p8" path="res://scenes/Player.tscn" id="2_player"]
-[ext_resource type="PackedScene" uid="uid://b3x0k5m6n7o8p9" path="res://scenes/EnemySpawner.tscn" id="3_spawner"]
+[ext_resource type="Script" uid="uid://ckdyruq2b0rwu" path="res://scripts/Main.gd" id="1_main"]
+[ext_resource type="PackedScene" uid="uid://dy5jasdvpn3dr" path="res://scenes/Player.tscn" id="2_player"]
+[ext_resource type="PackedScene" uid="uid://4hnpqhm6g8l1" path="res://scenes/EnemySpawner.tscn" id="3_spawner"]
 
 [node name="Main" type="Node2D"]
 script = ExtResource("1_main")
+
+[node name="Background" type="Sprite2D" parent="."]
+z_index = -100
 
 [node name="Player" parent="." instance=ExtResource("2_player")]
 
@@ -13,25 +16,43 @@ script = ExtResource("1_main")
 
 [node name="UI" type="CanvasLayer" parent="."]
 
-[node name="HealthLabel" type="Label" parent="UI"]
-offset_left = 20.0
-offset_top = 20.0
-offset_right = 200.0
-offset_bottom = 60.0
-text = "Health: 3"
-theme_override_font_sizes/font_size = 24
+[node name="HealthContainer" type="Node2D" parent="UI"]
+position = Vector2(20, 20)
+
+[node name="Heart1" type="Sprite2D" parent="UI/HealthContainer"]
+position = Vector2(10, 10)
+
+[node name="Heart2" type="Sprite2D" parent="UI/HealthContainer"]
+position = Vector2(35, 10)
+
+[node name="Heart3" type="Sprite2D" parent="UI/HealthContainer"]
+position = Vector2(60, 10)
+
+[node name="Heart4" type="Sprite2D" parent="UI/HealthContainer"]
+visible = false
+position = Vector2(85, 10)
+
+[node name="Heart5" type="Sprite2D" parent="UI/HealthContainer"]
+visible = false
+position = Vector2(110, 10)
+
+[node name="Heart6" type="Sprite2D" parent="UI/HealthContainer"]
+visible = false
+position = Vector2(135, 10)
 
 [node name="AmmoLabel" type="Label" parent="UI"]
 offset_left = 20.0
 offset_top = 70.0
 offset_right = 200.0
 offset_bottom = 110.0
-text = "Ammo: 30"
 theme_override_font_sizes/font_size = 24
+text = "Ammo: 30"
+
+[node name="Crosshair" type="Sprite2D" parent="UI"]
+z_index = 100
 
 [node name="GameOverLabel" type="Label" parent="UI"]
 visible = false
-layout_mode = 3
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -41,8 +62,9 @@ offset_left = -150.0
 offset_top = -30.0
 offset_right = 150.0
 offset_bottom = 30.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 48
 text = "GAME OVER"
 horizontal_alignment = 1
 vertical_alignment = 1
-theme_override_font_sizes/font_size = 48
-

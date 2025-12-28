@@ -1,0 +1,8 @@
+res://scripts/Bullet.gd
+res://scripts/Drop.gd
+res://scripts/Enemy.gd
+res://scripts/Gun.gd
+res://scripts/Player.gd
+res://scripts/EnemySpawner.gd
+res://scripts/Main.gd
+res://scenes/Main.tscn

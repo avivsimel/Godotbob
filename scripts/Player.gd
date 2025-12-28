@@ -8,42 +8,69 @@ signal game_over
 @onready var sprite = $Sprite2D
 @onready var collision_shape = $CollisionShape2D
 
+const SPRITE_NORMAL = preload("res://sprites/player_normal.svg")
+const SPRITE_EATING = preload("res://sprites/player_eating.svg")
+
 var health: int = 3
 var max_health: int = 6
 var ammo: int = 30
 var screen_center: Vector2
 var collision_cooldown: float = 0.0
+var eating_timer: float = 0.0
+var is_eating: bool = false
 
 func _ready():
+	# Wait for viewport to be ready
+	await get_tree().process_frame
+	
 	# Lock player to screen center
-	screen_center = get_viewport_rect().size / 2
+	var viewport = get_viewport()
+	screen_center = viewport.get_visible_rect().size / 2
 	global_position = screen_center
 	
-	# Create a simple circle sprite
-	var image = Image.create(30, 30, false, Image.FORMAT_RGBA8)
-	image.fill(Color.WHITE)
-	var texture = ImageTexture.create_from_image(image)
-	sprite.texture = texture
+	# Load normal sprite
+	if sprite:
+		var texture = SPRITE_NORMAL
+		if texture:
+			sprite.texture = texture
+		else:
+			# Fallback: create a simple blue circle
+			var image = Image.create(30, 30, false, Image.FORMAT_RGBA8)
+			image.fill(Color(0, 0, 0, 0))
+			var radius = 15
+			for x in range(30):
+				for y in range(30):
+					var dist = Vector2(x - 15, y - 15).length()
+					if dist <= radius:
+						image.set_pixel(x, y, Color(0.2, 0.6, 1, 1))
+			var fallback_texture = ImageTexture.create_from_image(image)
+			sprite.texture = fallback_texture
 	
-	# Draw a circle on the sprite
-	var circle_radius = 15
-	for x in range(30):
-		for y in range(30):
-			var dist = Vector2(x - 15, y - 15).length()
-			if dist <= circle_radius:
-				image.set_pixel(x, y, Color.BLUE)
-	texture.update(image)
+	# Make sure gun is initialized
+	if gun:
+		gun.player = self
 	
 	health_changed.emit(health)
 	ammo_changed.emit(ammo)
 
 func _process(delta):
 	# Keep player locked to center
-	global_position = screen_center
+	var viewport = get_viewport()
+	if viewport:
+		screen_center = viewport.get_visible_rect().size / 2
+		global_position = screen_center
 	
 	# Update collision cooldown
 	if collision_cooldown > 0:
 		collision_cooldown -= delta
+	
+	# Update eating animation
+	if is_eating:
+		eating_timer -= delta
+		if eating_timer <= 0:
+			is_eating = false
+			if sprite:
+				sprite.texture = SPRITE_NORMAL
 
 func _physics_process(_delta):
 	# Check for collisions with enemies
@@ -75,6 +102,11 @@ func add_health(amount: int):
 func add_ammo(amount: int):
 	ammo += amount
 	ammo_changed.emit(ammo)
+	# Show eating animation
+	is_eating = true
+	eating_timer = 0.3
+	if sprite:
+		sprite.texture = SPRITE_EATING
 
 func use_ammo():
 	if ammo > 0:
