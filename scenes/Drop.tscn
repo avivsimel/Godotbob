@@ -1,0 +1,19 @@
+[gd_scene load_steps=3 format=3 uid="uid://b7x4k9m0n1o2p3"]
+
+[ext_resource type="Script" path="res://scripts/Drop.gd" id="1_drop"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1"]
+radius = 10.0
+
+[node name="Drop" type="Area2D"]
+collision_layer = 0
+collision_mask = 1
+monitoring = true
+monitorable = false
+script = ExtResource("1_drop")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_1")
+

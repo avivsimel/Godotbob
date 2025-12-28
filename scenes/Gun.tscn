@@ -1,0 +1,18 @@
+[gd_scene load_steps=2 format=3 uid="uid://b4x1k6m7n8o9p0"]
+
+[ext_resource type="Script" path="res://scripts/Gun.gd" id="1_gun"]
+
+[node name="Gun" type="Node2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+offset = Vector2(0, -20)
+modulate = Color(0.8, 0.8, 0.8, 1)
+
+[node name="Muzzle" type="Marker2D" parent="."]
+position = Vector2(0, -30)
+
+[node name="BulletSpawnPoint" type="Marker2D" parent="."]
+position = Vector2(0, -30)
+
+script = ExtResource("1_gun")
+
